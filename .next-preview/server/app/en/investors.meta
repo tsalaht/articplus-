@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[lang]/layout,_N_T_/[lang]/[audience]/layout,_N_T_/[lang]/[audience]/page,_N_T_/en/investors"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d2a7e71375f9226566d09ce56df2fb112aee8d23623f3b57a4b33f0c67b09769/$/en/investors",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[lang]/[audience]/page"
+    },
+    "isFallback": false
+  }
+}
