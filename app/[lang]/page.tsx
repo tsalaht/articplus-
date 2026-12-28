@@ -3,7 +3,8 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Footer, Header } from '@/components/ui';
 import { ProductStage } from '@/components/Product';
 import { Entrance, Reveal, ScrollStage, WordReveal } from '@/components/Motion';
-import { AudienceOrbit, ScrollMarquee } from '@/components/ScrollExperience';
+import { ScrollMarquee } from '@/components/ScrollExperience';
+import { AudienceOrbit } from '@/components/AudienceOrbit';
 import { TemplateFeatures } from '@/components/TemplateFeatures';
 import { content, slugs, type Lang } from '@/lib/content';
 

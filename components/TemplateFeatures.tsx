@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { ArrowUpRight, MessageCircle, Video, Play } from 'lucide-react';
 import { Device, ProductStage } from './Product';
 import { Reveal, WordReveal } from './Motion';
-import { ScrollMarquee } from './ScrollExperience';
+import { StackedFeatures } from './StackedFeatures';
+import { StoryBento } from './StoryBento';
 import { content, type Lang } from '@/lib/content';
 
 function Ticker({ lang }: { lang: Lang }) {
@@ -38,19 +39,13 @@ function Ticker({ lang }: { lang: Lang }) {
 
 export function TemplateFeatures({ lang }: { lang: Lang }) {
   const c = content[lang], h = c.home;
-  const stats = ({
-    en: [['1','Shared space','Conversation and video'],['3','Languages','Arabic, English and French'],['5','Audiences','Users, creators, teams and partners'],['3','Experiences','Messages, calls and stories']],
-    fr: [['1','Espace partagé','Conversation et vidéo'],['3','Langues','Arabe, anglais et français'],['5','Publics','Utilisateurs, créateurs, équipes et partenaires'],['3','Expériences','Messages, appels et stories']],
-    ar: [['1','مساحة مشتركة','المحادثة والفيديو'],['3','لغات','العربية والإنجليزية والفرنسية'],['5','فئات','المستخدمون والمبدعون والفرق والشركاء'],['3','تجارب','الرسائل والمكالمات والقصص']]
-  })[lang];
   const icons = [MessageCircle, Video, Play];
-  const storyLabels = ({ en: ['Stories','Reels','Live moments','Community'], fr: ['Stories','Reels','Moments en direct','Communauté'], ar: ['القصص','المقاطع','اللحظات المباشرة','المجتمع'] })[lang];
+  const storyLabel = ({ en: 'Stories', fr: 'Stories', ar: 'القصص' })[lang];
   return <div className="template-sections">
     <Ticker lang={lang}/>
     <section id="features" className="template-stats">
-      <ScrollMarquee lang={lang}/>
       <Reveal><div className="section-heading"><div className="eyebrow light-label">ARTIC PLUS</div><h2><WordReveal text={c.pages[0][1]}/></h2><p>{h.missionSub}</p></div></Reveal>
-      <div className="stat-grid">{stats.map(([n,title,body],i) => <Reveal key={title} delay={i*.15}><article className={'stat-card stat-'+i}><small>0{i+1}</small><strong>{n}</strong><h3>{title}</h3><p>{body}</p></article></Reveal>)}</div>
+      <StackedFeatures lang={lang}/>
     </section>
     <section className="template-overview">
       <Reveal distance={60} className="overview-visual"><div className="template-phone"><Device lang={lang} kind="chat"/></div></Reveal>
@@ -60,13 +55,8 @@ export function TemplateFeatures({ lang }: { lang: Lang }) {
       </Reveal>
     </section>
     <section className="template-stories">
-      <Reveal><div className="section-heading"><div className="eyebrow light-label">{storyLabels[0]}</div><h2><WordReveal text={h.stories[2][0]}/></h2><p>{h.stories[2][1]}</p></div></Reveal>
-      <div className="story-dashboard">
-        <Reveal distance={50}><div className="dashboard-chart"><b>{storyLabels[0]}</b><div className="chart-bars">{[38,55,42,68,49,75,57,86,66,96,71,88].map((v,i) => <motion.i key={i} initial={{scaleY: 0}} whileInView={{scaleY: 1}} viewport={{once:true}} transition={{duration:.65, delay:i*.035, ease:[.22,1,.36,1]}} style={{height:v+'%'}}/>)}</div>
-          {storyLabels.map((s,i) => <div className="chart-line" key={s}><span>{s}</span><i style={{width: (75-i*14)+'%'}}/></div>)}
-        </div></Reveal>
-        <div className="story-tile-grid">{storyLabels.map((s,i) => <Reveal key={s} delay={i*.12}><article className="story-tile"><span>0{i+1}</span><h3>{s}</h3></article></Reveal>)}</div>
-      </div>
+      <Reveal><div className="section-heading"><div className="eyebrow light-label">{storyLabel}</div><h2><WordReveal text={h.stories[2][0]}/></h2><p>{h.stories[2][1]}</p></div></Reveal>
+      <Reveal distance={32}><StoryBento lang={lang}/></Reveal>
     </section>
     <section className="template-creator">
       <Reveal><div className="section-heading"><div className="eyebrow light-label">{c.pages[1][0]}</div><h2><WordReveal text={c.pages[1][1]}/></h2><p>{c.pages[1][2]}</p></div></Reveal>

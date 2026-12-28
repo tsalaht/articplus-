@@ -1,13 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Device, type Kind } from './Product';
 import { Reveal, WordReveal } from './Motion';
-import { content, slugs, type Lang } from '@/lib/content';
+import { content, type Lang } from '@/lib/content';
 
 export function ScrollMarquee({ lang }: { lang: Lang }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -54,24 +51,6 @@ export function StorySequence({ lang }: { lang: Lang }) {
           </AnimatePresence>
         </motion.div>
       </div>
-    </div>
-  </div>;
-}
-
-export function AudienceOrbit({ lang }: { lang: Lang }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const visible = useInView(ref);
-  const c = content[lang];
-  return <div ref={ref} className="orbit-scene">
-    <motion.div className="rotating-ring" animate={{rotate: visible && !reduced ? 360 : 0}} transition={{duration:60, repeat: visible && !reduced ? Infinity : 0, ease:'linear'}}/>
-    <div className="orbit-center"><Image src="/brand/artic-symbol-color.png" alt="" width={52} height={52}/><span>ARTIC PLUS</span></div>
-    <div className="orbit-node-ring">
-      {c.nav.map((name, i) => <motion.div key={name} className={`orbit-node node-${i}`}
-        initial={reduced ? false : {opacity:0, y:28}} whileInView={{opacity:1, y:0}} viewport={{once:true, amount:.2}}
-        transition={{type:'spring', duration:.8, bounce:.12, delay:i*.15}}>
-        <Link href={`/${lang}/${slugs[i]}`}><span>{name}</span><ArrowUpRight size={15}/></Link>
-      </motion.div>)}
     </div>
   </div>;
 }
