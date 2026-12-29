@@ -44,8 +44,7 @@ export function TemplateFeatures({ lang }: { lang: Lang }) {
   return <div className="template-sections">
     <Ticker lang={lang}/>
     <section id="features" className="template-stats">
-      <Reveal><div className="section-heading"><div className="eyebrow light-label">ARTIC PLUS</div><h2><WordReveal text={c.pages[0][1]}/></h2><p>{h.missionSub}</p></div></Reveal>
-      <FeatureWalkthrough lang={lang}/>
+      <FeatureWalkthrough lang={lang} heading={<Reveal><div className="section-heading"><div className="eyebrow light-label">ARTIC PLUS</div><h2><WordReveal text={c.pages[0][1]}/></h2><p>{h.missionSub}</p></div></Reveal>}/>
     </section>
     <section className="template-overview">
       <Reveal distance={60} className="overview-visual"><div className="template-phone"><Device lang={lang} kind="chat"/></div></Reveal>

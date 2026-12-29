@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { MessageCircle, Phone, Send, Users, Video, Wifi, BatteryFull, Play } from 'lucide-react';
 import Image from 'next/image';
@@ -55,32 +55,55 @@ const screenVariants = {
   exit: (direction: number) => ({ x: direction * -45, opacity: 0 })
 };
 
-export function FeatureWalkthrough({ lang }: { lang: Lang }) {
+export function FeatureWalkthrough({ lang, heading }: { lang: Lang; heading: ReactNode }) {
   const marker = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: marker, offset: ['start 94px', 'end 94px'] });
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 760px)');
+    const update = () => setCompact(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  const { scrollYProgress } = useScroll({ target: marker, offset: ['start start', 'end start'] });
+  // Match the mobile sticky stage's position below the floating header.
+  const { scrollYProgress: mobileProgress } = useScroll({ target: marker, offset: ['start 78px', 'end 78px'] });
   const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const backdropFade = useTransform(scrollYProgress, [0, .75, 1], [0, 0, .65]);
   const phoneY = useTransform(scrollYProgress, [0, .12, .88, 1], [18, 0, 0, -10]);
   const [state, setState] = useState({ active: 0, direction: 1 });
-  useMotionValueEvent(scrollYProgress, 'change', value => {
-    if (reduced) return;
+  function updateFromScroll(value: number) {
     const active = Math.max(0, Math.min(4, Math.round(value * 4)));
     setState(previous => previous.active === active ? previous : { active, direction: active > previous.active ? 1 : -1 });
+  }
+  useMotionValueEvent(scrollYProgress, 'change', value => {
+    if (reduced || compact) return;
+    updateFromScroll(value);
+  });
+  useMotionValueEvent(mobileProgress, 'change', value => {
+    if (!reduced && compact) updateFromScroll(value);
   });
   function select(index: number) {
-    if (reduced) { setState({ active: index, direction: 1 }); return; }
+    if (reduced) {
+      setState(previous => ({ active: index, direction: index >= previous.active ? 1 : -1 }));
+      return;
+    }
     const el = marker.current;
     if (!el) return;
-    const start = window.scrollY + el.getBoundingClientRect().top - 94;
+    const start = window.scrollY + el.getBoundingClientRect().top - (compact ? 78 : 0);
     window.scrollTo({ top: start + el.getBoundingClientRect().height * index / 4, behavior: 'smooth' });
   }
   const { active, direction } = state;
-  return <div className={reduced ? 'walkthrough walk-reduced' : 'walkthrough'}>
+  return <>
+    <div className="walk-desktop-heading">{heading}</div>
+    <div className={reduced ? 'walkthrough walk-reduced' : 'walkthrough'}>
     <div className="walk-track" ref={marker} aria-hidden="true"/>
     <div className="walk-stage">
+      <div className="walk-mobile-heading">{heading}</div>
+      <div className="walk-card">
       <div className="walk-background" aria-hidden="true"><div className="walk-ring"/><div className="walk-ring"/><div className="walk-ring"/>
-        <motion.div className="walk-backdrop-fade" style={{ opacity: reduced ? 0 : backdropFade }}/>
+        <motion.div className="walk-backdrop-fade" style={{ opacity: reduced || compact ? 0 : backdropFade }}/>
       </div>
       <div className="walk-steps" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <div className="walk-step-count">0{active + 1} <span>/ 05</span></div>
@@ -93,9 +116,9 @@ export function FeatureWalkthrough({ lang }: { lang: Lang }) {
             </AnimatePresence>
           </div>)}
         </div>
-        <div className="walk-progress" aria-hidden="true"><motion.i style={{ scaleX: reduced ? (active + 1) / 5 : progress }}/></div>
+        <div className="walk-progress" aria-hidden="true"><motion.i style={{ scaleX: reduced || compact ? (active + 1) / 5 : progress }}/></div>
       </div>
-      <motion.div className="walk-phone-area" aria-label={steps[lang][active][0]} style={{ y: reduced ? 0 : phoneY }}>
+      <motion.div className="walk-phone-area" aria-label={steps[lang][active][0]} style={{ y: reduced || compact ? 0 : phoneY }}>
         <div className="walk-phone">
           <div className="walk-phone-screen">
             <div className="walk-status"><b>9:41</b><span><Wifi size={12}/><BatteryFull size={14}/></span></div>
@@ -113,6 +136,8 @@ export function FeatureWalkthrough({ lang }: { lang: Lang }) {
           </div>
         </div>
       </motion.div>
+      </div>
     </div>
-  </div>;
+    </div>
+  </>;
 }
