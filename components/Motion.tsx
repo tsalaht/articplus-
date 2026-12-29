@@ -36,7 +36,7 @@ export function WordReveal({ text, mount = false }: { text: string; mount?: bool
   </span>;
 }
 
-// The template uses entrance and in-view effects for its main visuals.
+//this is done
 export function ScrollStage({ children }: { children: React.ReactNode }) {
   return <div className="stage"><Entrance y={120} scale={.94} duration={1.2} delay={.35}>{children}</Entrance></div>;
 }

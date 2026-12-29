@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, MessageCircle, Video, Play } from 'lucide-react';
 import { Device, ProductStage } from './Product';
 import { Reveal, WordReveal } from './Motion';
-import { StackedFeatures } from './StackedFeatures';
+import { FeatureWalkthrough } from './FeatureWalkthrough';
 import { StoryBento } from './StoryBento';
 import { content, type Lang } from '@/lib/content';
 
@@ -45,7 +45,7 @@ export function TemplateFeatures({ lang }: { lang: Lang }) {
     <Ticker lang={lang}/>
     <section id="features" className="template-stats">
       <Reveal><div className="section-heading"><div className="eyebrow light-label">ARTIC PLUS</div><h2><WordReveal text={c.pages[0][1]}/></h2><p>{h.missionSub}</p></div></Reveal>
-      <StackedFeatures lang={lang}/>
+      <FeatureWalkthrough lang={lang}/>
     </section>
     <section className="template-overview">
       <Reveal distance={60} className="overview-visual"><div className="template-phone"><Device lang={lang} kind="chat"/></div></Reveal>
