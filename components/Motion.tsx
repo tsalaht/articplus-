@@ -38,5 +38,5 @@ export function WordReveal({ text, mount = false }: { text: string; mount?: bool
 
 //this is done
 export function ScrollStage({ children }: { children: React.ReactNode }) {
-  return <div className="stage"><Entrance y={120} scale={.94} duration={1.2} delay={.35}>{children}</Entrance></div>;
+  return <div className="stage relative min-w-0"><Entrance y={120} scale={.94} duration={1.2} delay={.35}>{children}</Entrance></div>;
 }

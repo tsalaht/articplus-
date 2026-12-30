@@ -55,6 +55,15 @@ const screenVariants = {
   exit: (direction: number) => ({ x: direction * -45, opacity: 0 })
 };
 
+function WalkGradients({ active, reduced }: { active: number; reduced: boolean | null }) {
+  return <div className="walk-gradients" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map(index => <motion.div key={index}
+      className={`walk-gradient walk-gradient-${index}`}
+      initial={false} animate={{ opacity: active === index ? 1 : 0 }}
+      transition={{ duration: reduced ? 0 : .6, ease: [.22, 1, .36, 1] }}/>)}
+  </div>;
+}
+
 export function FeatureWalkthrough({ lang, heading }: { lang: Lang; heading: ReactNode }) {
   const marker = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -70,7 +79,6 @@ export function FeatureWalkthrough({ lang, heading }: { lang: Lang; heading: Rea
   // Match the mobile sticky stage's position below the floating header.
   const { scrollYProgress: mobileProgress } = useScroll({ target: marker, offset: ['start 78px', 'end 78px'] });
   const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const backdropFade = useTransform(scrollYProgress, [0, .75, 1], [0, 0, .65]);
   const phoneY = useTransform(scrollYProgress, [0, .12, .88, 1], [18, 0, 0, -10]);
   const [state, setState] = useState({ active: 0, direction: 1 });
   function updateFromScroll(value: number) {
@@ -100,10 +108,13 @@ export function FeatureWalkthrough({ lang, heading }: { lang: Lang; heading: Rea
     <div className={reduced ? 'walkthrough walk-reduced' : 'walkthrough'}>
     <div className="walk-track" ref={marker} aria-hidden="true"/>
     <div className="walk-stage">
+      <div className="walk-wide-background" aria-hidden="true">
+        <WalkGradients active={active} reduced={reduced}/>
+      </div>
       <div className="walk-mobile-heading">{heading}</div>
       <div className="walk-card">
       <div className="walk-background" aria-hidden="true"><div className="walk-ring"/><div className="walk-ring"/><div className="walk-ring"/>
-        <motion.div className="walk-backdrop-fade" style={{ opacity: reduced || compact ? 0 : backdropFade }}/>
+        <div className="walk-mobile-gradients"><WalkGradients active={active} reduced={reduced}/></div>
       </div>
       <div className="walk-steps" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <div className="walk-step-count">0{active + 1} <span>/ 05</span></div>
