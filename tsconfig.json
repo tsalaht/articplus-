@@ -35,11 +35,11 @@
     "components/**/*.tsx",
     "lib/**/*.ts",
     "next-env.d.ts",
-    ".next-build/types/**/*.ts"
+    ".next/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    ".next",
+    ".next-build",
     ".next-dev",
     ".next-preview"
   ]
